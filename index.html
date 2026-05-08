@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Eastern Pangasinan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root{
+            --primary:#4c1202;
+            --accent:#ff6a00;
+            --bg:#ffffff;
+            --card:#ffffff;
+            --text:#444;
+            --heading:#111;
+            --border:#e8e8e8;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body{
+            background:var(--bg);
+            color:var(--text);
+            line-height: 1.6;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+        }
+
+        /* TOP BAR */
+        .top-bar{
+            background:var(--primary);
+            color:white;
+            padding:10px 0;
+            font-size:14px;
+        }
+
+        .top-flex{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .login-btn{
+            background:white;
+            color:var(--primary);
+            border:none;
+            padding:6px 12px;
+            border-radius:20px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        /* HEADER */
+        header{
+            background:var(--bg);
+            padding:15px 0;
+            border-bottom:1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:26px;
+            font-weight:bold;
+            color:var(--primary);
+        }
+
+        .logo img{
+            width:50px;
+            height:50px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        /* NAV */
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:10px;
+        }
+
+        nav ul li a{
+            color:var(--primary);
+            padding:10px 15px;
+            text-decoration:none;
+            font-size:14px;
+            font-weight:bold;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover,
+        nav ul li.active a{
+            background:var(--primary);
+            color:white !important;
+            border-radius:5px;
+        }
+
+        /* PAGES */
+        .page{
+            display:none;
+            min-height:600px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page.active{
+            display:block;
+        }
+
+        /* HERO */
+        .hero{
+            height:520px;
+            background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+            url("NT74So-1650971998 (1).jpg");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:flex-end;
+            align-items:center;
+            padding-right:100px;
+            color:white;
+        }
+
+        .hero-box {
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .hero h1{
+            font-size:50px;
+            margin:15px 0;
+        }
+
+        /* SECTION */
+        .section{
+            padding:60px 0;
+        }
+
+        .section-title{
+            font-size:30px;
+            margin-bottom:30px;
+            color:var(--heading);
+            border-left:5px solid var(--primary);
+            padding-left:10px;
+        }
+
+        /* GRID/CARDS */
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:var(--card);
+            border:1px solid var(--border);
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .enrollment-box, .modal-box{
+            background:var(--card);
+            border:1px solid var(--border);
+            padding:25px;
+            border-radius:8px;
+            text-align:center;
+        }
+
+        /* FORMS */
+        label { display: block; margin-bottom: 5px; font-weight: bold; text-align: left; color: var(--heading); }
+        input, textarea, select {
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            border-radius: 4px;
+        }
+
+        /* BUTTON */
+        .btn{
+            display:inline-block;
+            background:var(--accent);
+            color:white;
+            padding:12px 25px;
+            text-decoration:none;
+            border-radius:6px;
+            margin:10px 5px;
+            font-weight:bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover{ transform: scale(1.05); opacity: 0.9; }
+
+        .modal{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.8);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index: 1000;
+        }
+
+        footer{
+            background:#310202;
+            color:#aaa;
+            text-align:center;
+            padding:40px;
+            margin-top: 50px;
+        }
+
+        @media(max-width:768px){
+            .hero{ padding:40px; text-align:center; justify-content:center; padding-right: 0; }
+            .hero h1{ font-size:30px; }
+            nav ul { display: none; } /* Mobile menu simplified for demo */
+        }
+
+        .blog-image {
+    width: 100%;
+    max-width: 800px; /* Limits size on large screens */
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.blog-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-top: 20px;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="fixed-header">
+        <h3 style="margin-bottom:20px;">Student Login</h3>
+        <input type="text" placeholder="Student ID">
+        <input type="password" placeholder="Password">
+        <button class="btn" onclick="closeLogin()" style="width:100%">Login</button>
+        <p onclick="closeLogin()" style="margin-top:15px; cursor:pointer; font-size:14px;">Cancel</p>
+    </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="fixed-header"></div>
+    <div class="container top-flex">
+        <div><i class="fas fa-university"></i> Welcome to University of Eastern Pangasinan</div>
+        <div>
+            <button class="login-btn" onclick="openLogin()"><i class="fas fa-user"></i> Student Login</button>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <img src="e1a554d8-6ab0-460b-9c2b-9e066ef54e3e - Copy.jpg" alt="Logo">
+            <span>UEP</span>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li class="active"><a onclick="showPage('home',this)">Home</a></li>
+                <li><a onclick="showPage('about',this)">About</a></li>
+                <li><a onclick="showPage('courses',this)">Courses</a></li>
+                <li><a onclick="showPage('blog',this)">Blog</a></li>
+                <li><a onclick="showPage('contact',this)">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <div class="hero-box">
+            <p>DO YOU NEED ANY HELP?</p>
+            <h1>WELCOME TO UNIVERSITY OF EASTERN PANGASINAN</h1>
+            <a onclick="showPage('about', document.querySelector('#menu li:nth-child(2) a'))" class="btn">READ MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+    <div class="section container">
+        <h2 class="section-title">About Us</h2>
+        <p>University of Eastern Pangasinan provides world-class education and innovation for future professionals.</p>
+        
+        <div class="video-holder" style="margin: 30px 0; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <!-- UPDATED: Autoplay, Muted, Loop enabled -->
+            <video autoplay muted loop playsinline style="width: 100%; aspect-ratio: 19 / 8; object-fit: cover; display: block;">
+                <source src="AQP7P-jnQsgW4WjJ2TonURTlncqeqtpDlq_p-8KPaXvW9k8_Y8w4A6Iuob-u3Pf7OGufS91PQFariE8r0texjc1gmSOPCk0XPsrjSrEKBSqgOg (1).mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="grid" style="margin-top:20px;">
+            <div class="card">
+                <i class="fas fa-bullseye fa-2x" style="color:var(--primary); margin-bottom: 10px;"></i>
+                <h3>Mission</h3>
+                <p>University of Eastern Pangasinan is dedicated to producing highly competent and morally responsible UPians through innovation and values-based curriculum.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-eye fa-2x" style="color:var(--primary); margin-bottom: 10px;"></i>
+                <h3>Vision</h3>
+                <p>A leading local university known to develop excellent and virtuous professionals who are catalysts of progress for local and global communities.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES PAGE - UPDATED TO VERTICAL GRID LAYERS -->
+<section id="courses" class="page">
+    <div class="section container">
+        <h2 class="section-title">Academic Programs</h2>
+        
+        <div class="grid">
+            <!-- Course 1 -->
+            <div class="card">
+                <i class="fas fa-laptop-code fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Info Tech</h4>
+                <p>Software development, systems analysis, and networking solutions.</p>
+            </div>
+            <!-- Course 2 -->
+            <div class="card">
+                <i class="fas fa-calculator fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Accountancy</h4>
+                <p>Comprehensive training in financial reporting, tax, and auditing.</p>
+            </div>
+            <!-- Course 3 -->
+            <div class="card">
+                <i class="fas fa-user-shield fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Criminology</h4>
+                <p>Professional education in law enforcement and public safety.</p>
+            </div>
+            <!-- Course 4 -->
+            <div class="card">
+                <i class="fas fa-apple-alt fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Education</h4>
+                <p>Empowering the next generation of professional educators.</p>
+            </div>
+            <!-- Course 5 -->
+            <div class="card">
+                <i class="fas fa-briefcase fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Bus. Admin</h4>
+                <p>Focus on strategic management and entrepreneurship.</p>
+            </div>
+            <!-- Course 6 -->
+            <div class="card">
+                <i class="fas fa-drafting-compass fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Civil Eng.</h4>
+                <p>Design and construction of modern infrastructure.</p>
+            </div>
+            <!-- Course 7 -->
+            <div class="card">
+                <i class="fas fa-baby fa-3x" style="color:var(--primary); margin-bottom: 15px;"></i>
+                <h4>BS Midwifery</h4>
+                <p>Expertise in maternal healthcare and child care.</p>
+            </div>
+           
+
+        <div style="text-align: center; margin-top: 50px;">
+            <button onclick="showPage('enrollment')" class="btn" style="padding: 15px 50px; font-size: 1.1rem;">
+                <i class="fas fa-edit"></i> ENROLL NOW
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ENROLLMENT PAGE -->
+<section id="enrollment" class="page">
+    <div class="section container">
+        <h2 class="section-title">Student Enrollment Form</h2>
+        <div class="enrollment-box">
+            <form id="enrollForm" onsubmit="handleEnrollment(event)">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" required placeholder="Enter First Name">
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" required placeholder="Enter Last Name">
+                    </div>
+                </div>
+                <label>Email Address</label>
+                <input type="email" required placeholder="example@email.com">
+                <label>Select Course</label>
+                <select required>
+                    <option value="">-- Choose a Program --</option>
+                    <option>BS Information Technology</option>
+                    <option>BS Accountancy</option>
+                    <option>BS Education</option>
+                    <option>BS Civil Engineering</option>
+                    <option>BS Midwifery</option>
+                    <option>BS Business Administration</option>
+                    <option>BS Criminology</option>
+                </select>
+                <button type="submit" class="btn" style="width: 100%; padding: 15px;">SUBMIT ENROLLMENT</button>
+            </form>
+
+            <div id="successMsg" style="display:none; color: green; text-align:center; padding: 20px;">
+                <i class="fas fa-check-circle fa-3x" style="margin-bottom: 15px;"></i>
+                <h2 style="margin-bottom: 10px;">Application Submitted!</h2>
+                <p>Thank you for choosing UEP. We will contact you soon.</p>
+                <button onclick="resetEnrollmentForm()" class="btn">Enroll Another</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG PAGE -->
+<section id="blog" class="page">
+    <div class="section container">
+        <h2 class="section-title">Latest News</h2>
+        <div class="card" style="text-align: left;">
+            <h3>Academic Year 2026-2027</h3>
+            <p>Enrollment is now officially open for all incoming freshmen.</p>
+            
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid var(--border);">
+
+            <h3 style="color: var(--primary);">UEP soars higher at World University Rankings for Innovation</h3>
+            
+            <img src="NT74So-1650971998 (1).jpg" alt="UEP WURI Ranking 2026" class="blog-image">
+
+            <div class="blog-text">
+                <p>From rank 398th at the World University Rankings for Innovation (WURI) 2025, the <strong>University of Eastern Pangasinan (UEP)</strong> advances to rank <strong>322nd</strong> at WURI 2026's Global Top 500. As the UEP progresses towards a higher international ranking level, it reflects its innovations and initiatives that resonate from the local to the global level.</p>
+                <br>
+                <p>The university's great achievement in WURI was made possible through the collaborative efforts across the UEP academic community, headed by the University President, <strong>Dr. Evelyn Abalos-Tomboc</strong>.</p>
+                <br>
+                <p>Congratulations, University of Eastern Pangasinan!</p>
+                <p style="font-weight: bold; color: var(--primary); font-style: italic;">Truly, UEP ang galing!</p>
+            </div>
+            </div>
+    </div>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact" class="page">
+    <div class="section container">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="grid">
+            <div>
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email Address">
+                <textarea placeholder="Your Message" rows="5"></textarea>
+                <button class="btn">Send Message</button>
+            </div>
+            <div style="padding: 20px;">
+                <h3>Get in Touch</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--accent)"></i> Binalonan, Pangasinan</p>
+                <p><i class="fas fa-phone" style="color:var(--accent)"></i> (075) 123-4567</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 University of Eastern Pangasinan | Binalonan, Pangasinan</p>
+</footer>
+
+<script>
+    function showPage(id, el){
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('#menu li').forEach(li => li.classList.remove('active'));
+        
+        if(el) {
+            el.parentElement.classList.add('active');
+        } else {
+            const navItems = document.querySelectorAll('#menu li a');
+            navItems.forEach(a => {
+                if(a.getAttribute('onclick') && a.getAttribute('onclick').includes(id)) {
+                    a.parentElement.classList.add('active');
+                }
+            });
+        }
+        window.scrollTo(0,0);
+    }
+
+    function openLogin(){ document.getElementById('loginModal').style.display='flex'; }
+    function closeLogin(){ document.getElementById('loginModal').style.display='none'; }
+    
+    function handleEnrollment(e) {
+        e.preventDefault();
+        document.getElementById('enrollForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+    }
+
+    function resetEnrollmentForm() {
+        document.getElementById('enrollForm').reset();
+        document.getElementById('successMsg').style.display = 'none';
+        document.getElementById('enrollForm').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
